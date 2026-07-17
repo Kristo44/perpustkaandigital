@@ -34,6 +34,9 @@
                     <a href="{{ route('members') }}" class="hover:text-blue-200 transition-colors">
                         <i class="fas fa-users mr-2"></i>Anggota
                     </a>
+                    <a href="{{ route('catalog') }}" class="hover:text-blue-200 transition-colors">
+                        <i class="fas fa-th-large mr-2"></i>Katalog Buku
+                    </a>
                     @php $currentUser = Auth::guard('web')->user() ?? Auth::guard('member')->user(); @endphp
                     <span class="text-sm">Selamat datang, {{ $currentUser?->name ?? 'User' }}</span>
                     <form method="POST" action="{{ route('logout') }}" class="inline">

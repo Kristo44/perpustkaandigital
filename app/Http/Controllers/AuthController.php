@@ -29,7 +29,7 @@ class AuthController extends Controller
             $credentials['role'] = 'admin';
             if (Auth::guard('web')->attempt($credentials)) {
                 $request->session()->regenerate();
-                return redirect()->intended('/dashboard');
+                return redirect()->intended(route('dashboard'));
             }
         } elseif ($request->role === 'member') {
             if (Auth::guard('member')->attempt($credentials)) {
@@ -73,6 +73,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/login');
+        return redirect()->route('login');
     }
 }

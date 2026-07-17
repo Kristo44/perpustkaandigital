@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\LandingController;
 use App\Http\Controllers\MemberController;
 
 /*
@@ -12,16 +13,7 @@ use App\Http\Controllers\MemberController;
 |--------------------------------------------------------------------------
 */
 
-// Redirect awal ke dashboard utama jika login, atau login jika tidak
-Route::get('/', function () {
-    if (Auth::guard('web')->check()) {
-        return redirect('/dashboard');
-    }
-    if (Auth::guard('member')->check()) {
-        return redirect()->route('member.dashboard');
-    }
-    return redirect('/login');
-});
+Route::get('/', [LandingController::class, 'show'])->name('landing');
 
 // Login routes
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -39,6 +31,10 @@ Route::middleware('auth:web')->get('/dashboard', [AdminController::class, 'dashb
 
 // Halaman Anggota
 Route::middleware('auth:web')->get('/members', [AdminController::class, 'members'])->name('members');
+
+// Katalog Buku
+Route::middleware('auth:web')->get('/catalog', [AdminController::class, 'catalog'])->name('catalog');
+Route::middleware('auth:web')->post('/catalog/chat', [AdminController::class, 'catalogChat'])->name('catalog.chat');
 
 // Member dashboard
 Route::middleware('auth:member')->get('/member/dashboard', [MemberController::class, 'dashboard'])->name('member.dashboard');

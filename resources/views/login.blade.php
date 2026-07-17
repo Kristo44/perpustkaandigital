@@ -96,13 +96,11 @@
                 </div>
             @endif
             <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="Masukkan email Anda" required>
+                <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="Masukkan email Anda" aria-label="Email" required>
             </div>
 
             <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" placeholder="Masukkan password Anda" required>
+                <input type="password" id="password" name="password" placeholder="Masukkan password Anda" aria-label="Password" required>
             </div>
 
             <div class="form-group">
@@ -112,9 +110,6 @@
                     <option value="admin"{{ old('role') === 'admin' ? ' selected' : '' }}>Admin</option>
                     <option value="member"{{ old('role') === 'member' ? ' selected' : '' }}>Member</option>
                 </select>
-                <p style="margin-top: 10px; color: #666; font-size: 13px;">
-                    Untuk login admin gunakan <strong>admin@example.com</strong> dengan password <strong>password</strong>.
-                </p>
             </div>
 
             <button type="submit" class="submit-btn">Masuk</button>

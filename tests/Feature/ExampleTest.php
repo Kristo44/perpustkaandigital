@@ -14,6 +14,13 @@ class ExampleTest extends TestCase
     {
         $response = $this->get('/');
 
-        $response->assertRedirect('/login');
+        $response->assertRedirect(route('login'));
+    }
+
+    public function test_the_application_redirects_to_the_named_login_route(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertRedirect(route('login'));
     }
 }

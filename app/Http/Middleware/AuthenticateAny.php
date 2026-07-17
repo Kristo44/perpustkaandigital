@@ -17,7 +17,7 @@ class AuthenticateAny
     public function handle(Request $request, Closure $next): Response
     {
         if (!Auth::guard('web')->check() && !Auth::guard('member')->check()) {
-            return redirect('/login');
+            return redirect()->route('login');
         }
 
         return $next($request);
